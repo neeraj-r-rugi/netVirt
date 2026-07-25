@@ -163,8 +163,8 @@ def print_initial_info(upload_scenarios, download_scenarios, upload_random, down
     print("================================")
     print(f"Using YAML file: {parsed_args.file}")
     print(f"Default Switch time: {parsed_args.switch_time} seconds")
-    print(f"WLAN interface (upload):   {parsed_args.wlan_interface}")
-    print(f"IFB interface (download):  {parsed_args.ifb_interface}")
+    print(f"Client Upload:   {parsed_args.ifb_interface}")
+    print(f"Client Download:  {parsed_args.wlan_interface}")
     print("--------------Selected------------------")
     if upload_random:
         print("Upload:   running all scenarios in a random loop")
@@ -231,9 +231,14 @@ def main():
 
     print_initial_info(upload_scenarios, download_scenarios, upload_random, download_random)
 
+    """
+    wlan0(outgress) -> outgoing traffic. Behaves as Clients Download Link from virtual network env
+    ifb0(ingress) -> incoming traffic. Behaves as Clients Upload Link to virtual network env
+    """
+    
     threads = [
-        threading.Thread(target=run_direction, args=("UPLOAD", parsed_args.wlan_interface, upload_scenarios, upload_random), daemon=True),
-        threading.Thread(target=run_direction, args=("DOWNLOAD", parsed_args.ifb_interface, download_scenarios, download_random), daemon=True),
+        threading.Thread(target=run_direction, args=("UPLOAD", parsed_args.ifb_interface, upload_scenarios, upload_random), daemon=True),
+        threading.Thread(target=run_direction, args=("DOWNLOAD", parsed_args.wlan_interface, download_scenarios, download_random), daemon=True),
     ]
 
     for t in threads:
