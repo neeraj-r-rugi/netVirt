@@ -5,6 +5,7 @@ import time
 import random
 import threading
 import subprocess
+import tui
 
 parsed_args = None
 stop_event = threading.Event()
@@ -128,9 +129,9 @@ def run_direction(label, dev, scenario_list, randomize):
                 time.sleep(step)
                 slept += step
 
-        if not randomize:
-            # Named scenario(s) run once through in order, then this direction stops
-            break
+        # if not randomize:
+        #     # Named scenario(s) run once through in order, then this direction stops
+        #     break
 
     clear_qdisc(dev)
 
@@ -143,6 +144,7 @@ def resolve_direction_scenarios(all_scenarios, direction_names, shared_names):
       3. all scenarios (random loop)
     Returns (scenario_list, randomize)
     """
+    
     names = direction_names if direction_names else shared_names
 
     if names:
@@ -198,6 +200,7 @@ def main():
                               "Overrides --scenario-name for the download direction.")
     parser.add_argument("--wlan-interface", "-w", default="wlan0", help="WLAN interface to use for upload shaping")
     parser.add_argument("--ifb-interface", "-i", default="ifb0", help="IFB interface to use for download shaping")
+    parser.add_argument("--tui", action="store_true", help="Enable TUI (text user interface) mode", default=False)
     parsed_args = parser.parse_args()
 
     if parsed_args.switch_time is not None and parsed_args.switch_time <= 0:
@@ -210,11 +213,18 @@ def main():
         sys.exit(1)
 
     all_scenarios = scenarios["Scenarios"]
-
-    upload_scenarios, upload_random = resolve_direction_scenarios(
-        all_scenarios, parsed_args.upload_scenario, parsed_args.scenario_name)
-    download_scenarios, download_random = resolve_direction_scenarios(
-        all_scenarios, parsed_args.download_scenario, parsed_args.scenario_name)
+    
+    if not parsed_args.tui:
+        upload_scenarios, upload_random = resolve_direction_scenarios(
+            all_scenarios, parsed_args.upload_scenario, parsed_args.scenario_name)
+        download_scenarios, download_random = resolve_direction_scenarios(
+            all_scenarios, parsed_args.download_scenario, parsed_args.scenario_name)
+    else:
+        upload_scenarios, download_scenarios = tui.select_scenarios(all_scenarios)
+        upload_random = False
+        download_random = False
+        
+    
 
     print_initial_info(upload_scenarios, download_scenarios, upload_random, download_random)
 

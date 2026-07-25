@@ -1,0 +1,5 @@
+inquirerpy==0.3.4
+pfzy==0.3.4
+prompt_toolkit==3.0.52
+PyYAML==6.0.3
+wcwidth==0.8.2
