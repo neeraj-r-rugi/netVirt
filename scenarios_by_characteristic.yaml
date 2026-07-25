@@ -1,0 +1,157 @@
+Scenarios:
+  - name: "Low Latency, High Bandwidth"
+    description: "Clean, fast link with minimal delay and negligible loss — best-case wired or fiber-like conditions."
+    duration: 60
+    delay:
+      time: 5ms
+      jitter: 1ms
+      correlation: 10%
+      distribution: normal
+    loss:
+      percent: 0.02%
+      correlation: 10%
+    rate:
+      value: 200mbit
+    limit: 1000
+
+  - name: "High Latency, High Bandwidth"
+    description: "Plenty of throughput available, but round-trip delay is large — typical of long-haul or satellite paths with generous capacity."
+    duration: 60
+    delay:
+      time: 200ms
+      jitter: 20ms
+      distribution: normal
+    loss:
+      percent: 0.3%
+    rate:
+      value: 50mbit
+
+  - name: "High Latency, Low Bandwidth"
+    description: "Worst-of-both-worlds link — long delay combined with a narrow pipe, so both responsiveness and throughput suffer."
+    duration: 60
+    delay:
+      time: 500ms
+      jitter: 60ms
+    loss:
+      percent: 1.5%
+    rate:
+      value: 512kbit
+
+  - name: "Low Latency, Low Bandwidth"
+    description: "Quick to respond but throughput-constrained — short delay, small pipe, as seen on constrained local or metered links."
+    duration: 60
+    delay:
+      time: 10ms
+      jitter: 3ms
+    loss:
+      percent: 0.1%
+    rate:
+      value: 1mbit
+
+  - name: "High Jitter, Moderate Bandwidth"
+    description: "Delay swings widely around the mean even though average latency and bandwidth are reasonable — stresses jitter buffers and real-time traffic."
+    duration: 60
+    delay:
+      time: 60ms
+      jitter: 70ms
+      correlation: 30%
+      distribution: normal
+    loss:
+      percent: 0.5%
+      correlation: 20%
+    rate:
+      value: 15mbit
+
+  - name: "High Loss, Moderate Bandwidth"
+    description: "Frequent, bursty packet loss dominates the experience while latency and bandwidth stay mid-range — stresses retransmission and congestion control."
+    duration: 60
+    delay:
+      time: 40ms
+      jitter: 15ms
+    loss:
+      percent: 5%
+      correlation: 40%
+    duplicate:
+      percent: 0.2%
+    rate:
+      value: 10mbit
+
+  - name: "Low Latency, High Packet Loss"
+    description: "Delay is negligible but the link drops packets frequently — responsiveness feels fine until data actually needs to get through."
+    duration: 60
+    delay:
+      time: 8ms
+      jitter: 2ms
+    loss:
+      percent: 6%
+      correlation: 15%
+    rate:
+      value: 20mbit
+
+  - name: "High Bandwidth, High Packet Loss"
+    description: "Plenty of raw throughput on paper, but heavy loss eats into effective goodput — common on oversubscribed radio links."
+    duration: 60
+    delay:
+      time: 20ms
+      jitter: 5ms
+    loss:
+      percent: 4%
+      correlation: 25%
+    rate:
+      value: 100mbit
+
+  - name: "Moderate Latency, Severe Reordering"
+    description: "Delay is unremarkable, but packets frequently arrive out of order — stresses protocols and applications sensitive to sequencing."
+    duration: 60
+    delay:
+      time: 45ms
+      jitter: 10ms
+    loss:
+      percent: 0.3%
+    reorder:
+      percent: 10%
+      gap: 3
+    rate:
+      value: 25mbit
+
+  - name: "Low Bandwidth, High Corruption"
+    description: "A narrow, noisy pipe where a meaningful fraction of packets arrive with corrupted payloads — think degraded copper or interference-heavy radio."
+    duration: 60
+    delay:
+      time: 30ms
+      jitter: 8ms
+    loss:
+      percent: 0.5%
+    corrupt:
+      percent: 1%
+    rate:
+      value: 768kbit
+
+  - name: "Moderate Latency, Bursty Duplication"
+    description: "Otherwise ordinary link that frequently duplicates packets in bursts — exercises deduplication and idempotency handling."
+    duration: 60
+    delay:
+      time: 35ms
+      jitter: 12ms
+      correlation: 20%
+    loss:
+      percent: 0.4%
+    duplicate:
+      percent: 2%
+      correlation: 30%
+    rate:
+      value: 12mbit
+
+  - name: "Extreme Congestion (Low Bandwidth, High Latency, High Loss)"
+    description: "Worst-case combination — a saturated, narrow link with large delay and heavy loss, as seen on severely congested or failing connections."
+    duration: 60
+    delay:
+      time: 400ms
+      jitter: 100ms
+      correlation: 30%
+    loss:
+      percent: 8%
+      correlation: 40%
+    rate:
+      value: 256kbit
+    limit: 200
