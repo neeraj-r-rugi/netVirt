@@ -98,4 +98,4 @@ sudo ip link set ifb0 up
 sudo tc qdisc add dev wlan0 handle ffff: ingress
 sudo tc filter add dev wlan0 parent ffff: protocol ip u32 match u32 0 0 action mirred egress redirect dev ifb0
 
-echo "==> ifb0 setup"
+echo "==> ifb0 setup complete. You can now run netVirt to apply shaping."

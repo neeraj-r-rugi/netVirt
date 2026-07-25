@@ -165,7 +165,7 @@ def print_initial_info(upload_scenarios, download_scenarios, upload_random, down
     print(f"Default Switch time: {parsed_args.switch_time} seconds")
     print(f"WLAN interface (upload):   {parsed_args.wlan_interface}")
     print(f"IFB interface (download):  {parsed_args.ifb_interface}")
-    print("--------------------------------")
+    print("--------------Selected------------------")
     if upload_random:
         print("Upload:   running all scenarios in a random loop")
     else:
@@ -221,6 +221,9 @@ def main():
             all_scenarios, parsed_args.download_scenario, parsed_args.scenario_name)
     else:
         upload_scenarios, download_scenarios = tui.select_scenarios(all_scenarios)
+        if not upload_scenarios and not download_scenarios:
+            print("No scenarios selected. Exiting.")
+            sys.exit(0) 
         upload_random = False
         download_random = False
         
