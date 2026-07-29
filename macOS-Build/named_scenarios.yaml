@@ -1,0 +1,162 @@
+Scenarios:
+  - name: "WiFi"
+    description: "Typical healthy home/office WiFi. Every netem parameter is populated here for reference — use this as a template when building new scenarios."
+    duration: 60
+    delay:
+      time: 5ms
+      jitter: 2ms
+      correlation: 10%
+      distribution: normal
+    loss:
+      percent: 0.05%
+      correlation: 10%
+      # Alternative model (mutually exclusive with percent — pick one):
+      # model: gemodel
+      # params: [1%, 97%, 100%, 0%]
+    duplicate:
+      percent: 0.01%
+      correlation: 0%
+    corrupt:
+      percent: 0.01%
+      correlation: 0%
+    reorder:
+      percent: 0.5%
+      gap: 5
+    rate:
+      value: 100mbit
+      packet_overhead: 20
+      cell_size: 0
+      cell_overhead: 0
+    limit: 1000
+    slot:
+      min_delay: 1ms
+      max_delay: 5ms
+      packets: 10
+      bytes: 65536
+
+  - name: "Rural/Remote 4G"
+    description: "Moderate latency with occasional packet loss, typical of rural cellular coverage."
+    duration: 60
+    delay:
+      time: 60ms
+      jitter: 15ms
+      distribution: normal
+    loss:
+      percent: 0.3%
+    rate:
+      value: 8mbit
+
+  - name: "Satellite"
+    description: "High latency but decent bandwidth, typical of LEO satellite internet."
+    duration: 60
+    delay:
+      time: 45ms
+      jitter: 10ms
+    loss:
+      percent: 0.5%
+    rate:
+      value: 50mbit
+
+  - name: "Legacy Geostationary Satellite"
+    description: "Very high latency and limited bandwidth, typical of older GEO satellite links."
+    duration: 60
+    delay:
+      time: 600ms
+      jitter: 50ms
+    loss:
+      percent: 1%
+    rate:
+      value: 5mbit
+
+  - name: "Congested Rural WiFi"
+    description: "Bad last-mile connection with high jitter and bursty packet loss."
+    duration: 60
+    delay:
+      time: 80ms
+      jitter: 40ms
+      correlation: 25%
+    loss:
+      percent: 2%
+      correlation: 30%
+    duplicate:
+      percent: 0.5%
+    rate:
+      value: 3mbit
+
+  - name: "Edge-of-Cell 3G"
+    description: "Low bandwidth with high latency variability, typical at the edge of 3G coverage."
+    duration: 60
+    delay:
+      time: 150ms
+      jitter: 80ms
+    loss:
+      percent: 3%
+    rate:
+      value: 384kbit
+
+  - name: "Congested Urban WiFi"
+    description: "Dense apartment/office WiFi with interference from many overlapping networks."
+    duration: 60
+    delay:
+      time: 25ms
+      jitter: 15ms
+      correlation: 20%
+    loss:
+      percent: 1%
+      correlation: 20%
+    rate:
+      value: 20mbit
+
+  - name: "Public Hotspot (Airport/Cafe)"
+    description: "Shared, oversubscribed public WiFi with unpredictable throughput and reordering."
+    duration: 60
+    delay:
+      time: 100ms
+      jitter: 60ms
+    loss:
+      percent: 1.5%
+    reorder:
+      percent: 3%
+      gap: 5
+    rate:
+      value: 5mbit
+
+  - name: "Degraded DSL"
+    description: "Older copper-line broadband with line noise causing corruption and moderate loss."
+    duration: 60
+    delay:
+      time: 35ms
+      jitter: 10ms
+    loss:
+      percent: 0.8%
+    corrupt:
+      percent: 0.2%
+    rate:
+      value: 6mbit
+
+  - name: "Mobile Handoff (Cell Tower Switching)"
+    description: "Simulates brief latency spikes and loss bursts during cell tower handoffs."
+    duration: 60
+    delay:
+      time: 50ms
+      jitter: 30ms
+      correlation: 40%
+    loss:
+      percent: 2.5%
+      correlation: 50%
+    duplicate:
+      percent: 0.3%
+    rate:
+      value: 10mbit
+
+  - name: "Fiber with Peak-Hour Congestion"
+    description: "High-bandwidth fiber connection experiencing light congestion during peak usage hours."
+    duration: 60
+    delay:
+      time: 8ms
+      jitter: 3ms
+    loss:
+      percent: 0.1%
+    rate:
+      value: 100mbit
+    limit: 2000
